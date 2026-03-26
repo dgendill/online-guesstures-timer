@@ -209,45 +209,9 @@ function playGotItSound() {
 }
 
 function playClunk() {
-
-  const c = getCtx();
-
-  // Layer 1: tonal thud — a pitched sine that drops fast
-  const osc = c.createOscillator();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(120, c.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(40, c.currentTime + 0.12);
-  const oscGain = c.createGain();
-  oscGain.gain.setValueAtTime(1.0, c.currentTime);
-  oscGain.gain.exponentialRampToValueAtTime(1, c.currentTime + 0.18);
-  osc.connect(oscGain);
-  oscGain.connect(c.destination);
-  osc.start();
-  osc.stop(c.currentTime + 0.2);
-
-  // Layer 2: noise burst for the "clunk" attack transient
-  const buf = c.createBuffer(1, c.sampleRate * 0.15, c.sampleRate);
-  const data = buf.getChannelData(0);
-  for (let i = 0; i < data.length; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2);
-  }
-  const src = c.createBufferSource();
-  src.buffer = buf;
-
-  // Bandpass shapes the noise into something thuddy, not hissy
-  const filter = c.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.value = 350;
-  filter.Q.value = 1.2;
-
-  const noiseGain = c.createGain();
-  noiseGain.gain.setValueAtTime(1.2, c.currentTime);
-  noiseGain.gain.exponentialRampToValueAtTime(1, c.currentTime + 0.15);
-
-  src.connect(filter);
-  filter.connect(noiseGain);
-  noiseGain.connect(c.destination);
-  src.start();
+  playTone(100, 'square', 0.15, 0.5, true, 220);
+  setTimeout(() => playTone(200, 'square', 0.15, 0.45, true), 30);
+  setTimeout(() => playTone(70, 'square', 0.25, 0.45, true), 220);  
 }
 
 function startLoop() {
@@ -350,7 +314,9 @@ function startGame() {
   startLoop();
 
   gameRunningNoise = setInterval(
-    () => playTone(100, 'sine', 0.18, 0.3, true), 500
+    () => {
+      playTone(90, 'sine', 0.3, 0.3, true);      
+    }, 300
   );
 
   timers.push(setTimeout(() => { disableCard(0); }, 15000));
