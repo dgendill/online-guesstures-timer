@@ -6,7 +6,7 @@ If don't have this device and only have the guessture cards, that's ok, you can 
 
 First, have the acting-player select the 3 card they'll act out. Instead of placing the cards in the device, have them lean the cards vertically against some object like a stack of books. You just want the cards to visible to the player at all times.
 
-Second, open the [Online Guesstures Timer]((https://www.dgendill.com/content/guesstures-game-timer.html)) and press start when the player is ready.
+Second, open the [Online Guesstures Timer](https://www.dgendill.com/content/guesstures-game-timer.html) and press start when the player is ready.
 
 * If someone guesses the 1st card, then the player should press the first "GOT IT" button instead of grabbing the card.
 * If someone guesses the 2st card, then the player should press the second "GOT IT" button.
